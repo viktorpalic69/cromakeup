@@ -1,0 +1,61 @@
+let cart = [];
+
+async function loadProducts(){
+  const res = await fetch("products.json");
+  const data = await res.json();
+
+  const container = document.getElementById("products");
+
+  data.forEach(p=>{
+    container.innerHTML += `
+      <div class="product">
+        <img src="${p.image}" width="100%">
+        <h3>${p.name}</h3>
+        <p>€${p.price}</p>
+        <button onclick="addToCart('${p.name}',${p.price})">
+          Add
+        </button>
+      </div>
+    `;
+  });
+}
+
+function addToCart(name, price){
+  cart.push({name, price});
+  renderCart();
+}
+
+function renderCart(){
+  let items = document.getElementById("cartItems");
+  let total = 0;
+  items.innerHTML = "";
+
+  cart.forEach((item,i)=>{
+    total += item.price;
+
+    items.innerHTML += `
+      <div>
+        ${item.name} - €${item.price}
+        <span onclick="removeItem(${i})">❌</span>
+      </div>
+    `;
+  });
+
+  document.getElementById("total").innerText = total.toFixed(2);
+  document.getElementById("count").innerText = cart.length;
+}
+
+function removeItem(i){
+  cart.splice(i,1);
+  renderCart();
+}
+
+function toggleCart(){
+  document.getElementById("cart").classList.toggle("active");
+}
+
+async function checkout(){
+  alert("Stripe dolazi u sljedećem koraku (backend potreban)");
+}
+
+loadProducts();

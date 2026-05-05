@@ -1,0 +1,12 @@
+[
+  {
+    "name": "Foundation Pro",
+    "price": 29.99,
+    "image": "https://via.placeholder.com/300"
+  },
+  {
+    "name": "Matte Lipstick",
+    "price": 19.99,
+    "image": "https://via.placeholder.com/300"
+  }
+]
